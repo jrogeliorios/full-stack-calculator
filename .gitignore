@@ -1,0 +1,27 @@
+# Operating system and editors
+.DS_Store
+Thumbs.db
+.idea/
+*.swp
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+
+# Go
+backend/bin/
+backend/coverage/
+backend/*.out
+backend/.gocache/
+backend/.gopath/
+
+# Frontend
+frontend/node_modules/
+frontend/dist/
+frontend/coverage/
+frontend/.vite/
+
+# Logs
+*.log
+npm-debug.log*

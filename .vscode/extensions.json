@@ -1,0 +1,9 @@
+{
+  "recommendations": [
+    "dbaeumer.vscode-eslint",
+    "editorconfig.editorconfig",
+    "golang.go",
+    "ms-azuretools.vscode-containers"
+  ]
+}
+
