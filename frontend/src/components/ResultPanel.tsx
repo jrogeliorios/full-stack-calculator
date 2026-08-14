@@ -13,32 +13,31 @@ export function ResultPanel({ expression, result, error, requestID, isLoading }:
   return (
     <section className="result-panel" aria-live="polite" aria-atomic="true">
       <div className="result-heading">
-        <span>Result</span>
+        <span>OUT / VALUE</span>
         <span className="expression">{expression}</span>
       </div>
 
       {isLoading ? (
         <div className="result-state loading-state">
           <span className="spinner" aria-hidden="true" />
-          <span>Calculating with the Go service…</span>
+          <span>Request in transit / awaiting engine</span>
         </div>
       ) : error ? (
         <div className="result-state error-state" role="alert">
-          <strong>Could not calculate</strong>
+          <strong>Request rejected</strong>
           <span>{error}</span>
           {requestID ? <small>Request ID: {requestID}</small> : null}
         </div>
       ) : result ? (
         <output className="result-value" aria-label={`Calculation result: ${formatNumber(result.result)}`}>
-          {formatNumber(result.result)}
+          <span aria-hidden="true">=</span> {formatNumber(result.result)}
         </output>
       ) : (
         <div className="result-state idle-state">
-          <strong>Ready when you are</strong>
-          <span>Enter your numbers, then calculate.</span>
+          <strong>No value registered</strong>
+          <span>Set the operand fields and run the selected mode.</span>
         </div>
       )}
     </section>
   );
 }
-

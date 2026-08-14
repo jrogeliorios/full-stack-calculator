@@ -13,6 +13,7 @@ Thumbs.db
 backend/bin/
 backend/coverage/
 backend/*.out
+backend/*.exe
 backend/.gocache/
 backend/.gopath/
 

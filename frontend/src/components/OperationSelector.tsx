@@ -10,7 +10,7 @@ export function OperationSelector({ value, onChange }: OperationSelectorProps) {
     <fieldset className="operation-group">
       <legend>Choose an operation</legend>
       <div className="operation-grid">
-        {operationDefinitions.map((operation) => (
+        {operationDefinitions.map((operation, index) => (
           <button
             className="operation-button"
             data-active={operation.id === value}
@@ -19,14 +19,16 @@ export function OperationSelector({ value, onChange }: OperationSelectorProps) {
             type="button"
             aria-pressed={operation.id === value}
           >
+            <span className="operation-index" aria-hidden="true">
+              {String(index + 1).padStart(2, "0")}
+            </span>
             <span className="operation-symbol" aria-hidden="true">
               {operation.symbol}
             </span>
-            <span>{operation.label}</span>
+            <span className="operation-label">{operation.label}</span>
           </button>
         ))}
       </div>
     </fieldset>
   );
 }
-

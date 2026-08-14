@@ -1,18 +1,24 @@
 interface NumericInputProps {
   id: string;
   label: string;
+  code: string;
   value: string;
   error?: string;
   autoFocus?: boolean;
   onChange: (value: string) => void;
 }
 
-export function NumericInput({ id, label, value, error, autoFocus, onChange }: NumericInputProps) {
+export function NumericInput({ id, label, code, value, error, autoFocus, onChange }: NumericInputProps) {
   const helpID = `${id}-help`;
 
   return (
     <div className="number-field">
-      <label htmlFor={id}>{label}</label>
+      <div className="field-label-row">
+        <label htmlFor={id}>{label}</label>
+        <span className="field-code" aria-hidden="true">
+          {code}
+        </span>
+      </div>
       <input
         id={id}
         type="text"
@@ -33,4 +39,3 @@ export function NumericInput({ id, label, value, error, autoFocus, onChange }: N
     </div>
   );
 }
-

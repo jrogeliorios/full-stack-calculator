@@ -1,8 +1,10 @@
-# Calcular — Full-Stack Calculator
+# Operand /07 — Full-Stack Calculator
 
-A responsive calculator built with React, TypeScript, and Go. Every calculation
-is performed by a validated REST API; the frontend is responsible for interaction,
-accessibility, and clear feedback rather than duplicating arithmetic logic.
+A seven-mode arithmetic instrument built with React, TypeScript, and Go. Its
+editorial interface is intentionally distinct from a conventional dashboard,
+while every calculation still passes through a small, validated REST API. The
+frontend owns interaction, accessibility, and feedback without duplicating the
+backend's arithmetic logic.
 
 ## Features
 
@@ -57,9 +59,9 @@ docker compose logs -f
 
 1. Choose one of the seven operation buttons.
 2. Enter the first and second numbers. Square root requires only one number.
-3. Select **Calculate** or press `Enter` from an input.
-4. Read the expression and result in the dark result panel.
-5. Select **Clear** to reset the operands and result.
+3. Select **Run operation** or press `Enter` from an input.
+4. Read the expression and result in the black output console.
+5. Select **Reset** to clear the operands and result.
 
 Decimals, negative numbers, zero, and scientific notation are accepted when the
 selected operation allows them. Invalid fields are identified before a request is
@@ -303,10 +305,10 @@ Current frontend coverage:
 
 | Metric | Coverage |
 | --- | ---: |
-| Statements | 98.38% |
+| Statements | 98.42% |
 | Branches | 93.06% |
 | Functions | 100.0% |
-| Lines | 98.34% |
+| Lines | 98.37% |
 
 Open `frontend/coverage/index.html` after running coverage to inspect the visual
 report. Configured thresholds fail the test command if coverage falls below 80%
@@ -339,6 +341,9 @@ for statements, functions, or lines, or below 75% for branches.
 - **Cancelable requests:** a new calculation or reset aborts an obsolete request.
 - **Defense in depth:** the browser validates for fast feedback and Go validates
   again as the source of truth.
+- **Editorial instrument UI:** square geometry, an indexed operation surface, a
+  drafting grid, and one signal color replace familiar SaaS-card conventions
+  without sacrificing semantic labels, focus visibility, or responsive behavior.
 - **Same-origin container deployment:** Nginx serves React and proxies `/api`,
   eliminating production browser CORS complexity.
 - **Non-root backend container:** the compiled Go process runs as an unprivileged
@@ -379,9 +384,12 @@ npm ci
 
 ## AI usage
 
-The assignment allows AI tooling. Relevant prompts and the ways AI assistance
-was applied are documented in [PROMPTS.md](PROMPTS.md). All generated changes
-were compiled, tested, and reviewed before inclusion.
+AI was used as an implementation and review aid, not as a source of unverified
+claims. [PROMPTS.md](PROMPTS.md) contains normalized representative prompts,
+the decisions made around them, suggestions that required correction, and the
+verification protocol used before accepting changes. It omits conversational
+noise while retaining the technical intent and supervision trail an evaluator
+needs to understand the work.
 
 ## Publishing for submission
 

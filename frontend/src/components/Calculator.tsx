@@ -1,6 +1,6 @@
 import { useState, type FormEvent } from "react";
 import { useCalculator } from "../hooks/useCalculator";
-import type { FieldErrors, OperandField, Operation } from "../types/calculator";
+import { operationDefinitions, type FieldErrors, type OperandField, type Operation } from "../types/calculator";
 import { formatExpression } from "../utils/format";
 import { validateOperands } from "../utils/validation";
 import { NumericInput } from "./NumericInput";
@@ -14,6 +14,8 @@ export function Calculator() {
   const [fieldErrors, setFieldErrors] = useState<FieldErrors>({});
   const { result, error, requestID, isLoading, runCalculation, reset } = useCalculator();
   const isUnary = operation === "square-root";
+  const activeOperationIndex = operationDefinitions.findIndex((definition) => definition.id === operation) + 1;
+  const activeOperation = operationDefinitions[activeOperationIndex - 1];
 
   function updateOperand(field: OperandField, value: string) {
     if (field === "firstOperand") {
@@ -51,15 +53,17 @@ export function Calculator() {
 
   return (
     <div className="calculator-card">
-      <div className="card-intro">
+      <div className="console-header">
         <div>
-          <span className="eyebrow">Seven operations · one API</span>
-          <h2>Make it count.</h2>
+          <span className="eyebrow">Calculation module</span>
+          <h2>Operator console</h2>
         </div>
-        <span className="service-badge">
-          <span className="status-dot" aria-hidden="true" />
-          API powered
-        </span>
+        <div className="mode-readout" aria-live="polite">
+          <span>MODE</span>
+          <strong>
+            {String(activeOperationIndex).padStart(2, "0")} / {activeOperation?.label.toUpperCase()}
+          </strong>
+        </div>
       </div>
 
       <form onSubmit={handleSubmit} noValidate>
@@ -69,6 +73,7 @@ export function Calculator() {
           <NumericInput
             id="first-operand"
             label={operation === "percentage" ? "Base value" : "First number"}
+            code="IN / A"
             value={firstOperand}
             error={fieldErrors.firstOperand}
             autoFocus
@@ -79,6 +84,7 @@ export function Calculator() {
             <NumericInput
               id="second-operand"
               label={operation === "percentage" ? "Percentage" : "Second number"}
+              code="IN / B"
               value={secondOperand}
               error={fieldErrors.secondOperand}
               onChange={(value) => updateOperand("secondOperand", value)}
@@ -96,15 +102,14 @@ export function Calculator() {
 
         <div className="form-actions">
           <button className="clear-button" type="button" onClick={clearCalculator} disabled={isLoading}>
-            Clear
+            Reset
           </button>
           <button className="calculate-button" type="submit" disabled={isLoading}>
-            {isLoading ? "Calculating…" : "Calculate"}
-            <span aria-hidden="true">→</span>
+            <span>{isLoading ? "Request active" : "Run operation"}</span>
+            <span aria-hidden="true">↗</span>
           </button>
         </div>
       </form>
     </div>
   );
 }
-

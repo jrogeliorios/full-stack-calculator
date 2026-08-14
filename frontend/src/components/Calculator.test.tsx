@@ -24,7 +24,7 @@ describe("Calculator", () => {
     await user.click(screen.getByRole("button", { name: /multiply/i }));
     await user.type(screen.getByLabelText("First number"), "6");
     await user.type(screen.getByLabelText("Second number"), "7");
-    await user.click(screen.getByRole("button", { name: /^calculate/i }));
+    await user.click(screen.getByRole("button", { name: /run operation/i }));
 
     await waitFor(() => expect(calculateMock).toHaveBeenCalledWith("multiply", [6, 7], expect.any(AbortSignal)));
     expect(await screen.findByLabelText("Calculation result: 42")).toHaveTextContent("42");
@@ -34,7 +34,7 @@ describe("Calculator", () => {
     const user = userEvent.setup();
     render(<Calculator />);
 
-    await user.click(screen.getByRole("button", { name: /^calculate/i }));
+    await user.click(screen.getByRole("button", { name: /run operation/i }));
 
     expect(await screen.findByText("First number is required.")).toBeVisible();
     expect(screen.getByText("Second number is required.")).toBeVisible();
@@ -49,7 +49,7 @@ describe("Calculator", () => {
     await user.click(screen.getByRole("button", { name: /square root/i }));
     expect(screen.queryByLabelText("Second number")).not.toBeInTheDocument();
     await user.type(screen.getByLabelText("First number"), "81");
-    await user.click(screen.getByRole("button", { name: /^calculate/i }));
+    await user.click(screen.getByRole("button", { name: /run operation/i }));
 
     await waitFor(() => expect(calculateMock).toHaveBeenCalledWith("square-root", [81], expect.any(AbortSignal)));
   });
@@ -64,7 +64,7 @@ describe("Calculator", () => {
     await user.click(screen.getByRole("button", { name: /divide/i }));
     await user.type(screen.getByLabelText("First number"), "10");
     await user.type(screen.getByLabelText("Second number"), "2");
-    await user.click(screen.getByRole("button", { name: /^calculate/i }));
+    await user.click(screen.getByRole("button", { name: /run operation/i }));
 
     expect(await screen.findByText("cannot divide by zero")).toBeVisible();
     expect(screen.getByText("Request ID: request-42")).toBeVisible();
@@ -77,13 +77,12 @@ describe("Calculator", () => {
 
     await user.type(screen.getByLabelText("First number"), "1");
     await user.type(screen.getByLabelText("Second number"), "2");
-    await user.click(screen.getByRole("button", { name: /^calculate/i }));
+    await user.click(screen.getByRole("button", { name: /run operation/i }));
     expect(await screen.findByLabelText("Calculation result: 3")).toBeVisible();
 
-    await user.click(screen.getByRole("button", { name: "Clear" }));
+    await user.click(screen.getByRole("button", { name: "Reset" }));
     expect(screen.getByLabelText("First number")).toHaveValue("");
     expect(screen.getByLabelText("Second number")).toHaveValue("");
-    expect(screen.getByText("Ready when you are")).toBeVisible();
+    expect(screen.getByText("No value registered")).toBeVisible();
   });
 });
-
