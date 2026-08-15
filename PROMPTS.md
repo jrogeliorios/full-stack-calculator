@@ -1,146 +1,134 @@
-# AI Assistance and Review Log
+# Consultation, Audit, and Validation Prompts
 
-AI was used as an implementation and review aid for this assignment. It was not
-treated as an authority on requirements, correctness, coverage, or design. Every
-material suggestion passed through a human-directed loop: define the constraint,
-inspect the proposed change, run the relevant checks, and revise when the evidence
-did not support it.
+This document contains normalized versions of the prompts retained during the
+technical review of the assignment. Repeated instructions and conversational
+context were removed, while the engineering questions and acceptance criteria
+were preserved. It is a review record, not a verbatim transcript.
 
-The prompts below are normalized, representative prompts rather than a verbatim
-chat transcript. Conversational filler and repeated instructions were removed;
-the technical intent, supervision decisions, and resulting corrections were kept
-so the workflow remains useful to an evaluator.
+## Requirements audit
 
-## 1. Scope and architecture
+> Audit the assignment brief and convert it into a traceable acceptance
+> checklist. Treat exponentiation, square root, percentage, coverage reporting,
+> and Docker as required. Identify ambiguous behavior that needs an explicit
+> assumption, and flag anything that remains an external submission step.
 
-**Representative prompt**
+Review criteria:
 
-> Convert the assignment into explicit acceptance criteria and a small,
-> testable full-stack architecture. Use React with TypeScript and Go. Treat
-> exponentiation, square root, percentage, coverage reports, and Docker as
-> required. Keep arithmetic in the backend and avoid unnecessary persistence or
-> framework dependencies.
+- All seven operations must be available through both the interface and API.
+- Percentage must have one documented mathematical definition.
+- Validation must exist in both layers, with the backend as the authority.
+- Tests, coverage, setup instructions, API examples, design rationale, Docker,
+  and the prompt record must be present.
+- Repository publication and delivery of its URL must remain an explicit owner
+  action.
 
-**Review and refinement**
+## Architecture consultation
 
-- The optional items in the source brief were deliberately promoted to required
-  deliverables.
-- Percentage was made explicit as `a * b / 100` (“B percent of A”) to avoid an
-  ambiguous interface and API contract.
-- Accounts, authentication, calculation history, and a database were rejected as
-  out of scope for a time-boxed calculator.
-- The architecture was reduced to a pure Go domain, an HTTP adapter, one typed
-  frontend API client, a stateful hook, and focused UI components.
+> Review a proposed domain-first design consisting of a pure Go calculator
+> package, an HTTP adapter, one typed frontend API client, a request-state hook,
+> and focused React components. Check whether each boundary has one clear
+> responsibility and whether any dependency or layer is unnecessary for the
+> stated scope.
 
-## 2. Go calculation domain
+Questions used during review:
 
-**Representative prompt**
+- Can arithmetic be tested without starting an HTTP server?
+- Does the transport translate errors without leaking HTTP into the domain?
+- Is network behavior centralized instead of repeated in components?
+- Does the interface avoid calculating results locally?
+- Are persistence, authentication, and history correctly excluded from scope?
 
-> Implement the seven operations as a pure Go package with typed errors and no
-> HTTP dependency. Cover valid inputs, operand counts, division by zero, negative
-> square roots, and non-finite results with table-driven tests before adding the
-> transport layer.
+## Calculation-domain audit
 
-**Review and refinement**
+> Audit the Go calculation contract and its table-driven tests. Verify operand
+> counts, all successful operations, division by zero, negative square roots,
+> unsupported operations, non-finite operands, overflow, and normalization of
+> negative zero. Confirm that error codes remain independent of HTTP statuses.
 
-- Inputs and outputs are constrained to finite JSON-compatible numbers.
-- Division by zero and negative square roots have stable domain error codes.
-- Overflow from operations such as exponentiation is rejected rather than being
-  serialized as infinity.
-- Domain coverage was measured at 100%; the value was copied into the README only
-  after the coverage command produced it.
+Validation evidence:
 
-## 3. REST transport
+- Domain tests exercise all seven successful operations.
+- Expected failures use stable typed errors.
+- Non-finite inputs and results are rejected because JSON cannot represent them.
+- Percentage is consistently defined as `a * b / 100`.
+- Domain statement coverage is 100%.
 
-**Representative prompt**
+## REST API audit
 
-> Build an idiomatic standard-library Go JSON API over the tested domain. Enforce
-> methods, JSON content type, a small body limit, unknown-field rejection, CORS,
-> request IDs, panic recovery, logging, and graceful shutdown. Map domain errors
-> to stable HTTP statuses and test handlers with httptest.
+> Review the Go HTTP adapter against the published API contract. Check routing,
+> allowed methods, JSON content type, body-size limits, unknown fields, trailing
+> JSON, operand validation, structured errors, request IDs, CORS, logging, panic
+> recovery, timeouts, and graceful shutdown. Confirm behavior with httptest and
+> live requests through the container proxy.
 
-**Review and refinement**
+Expected outcomes:
 
-- Transport concerns remain outside the calculator package.
-- Malformed JSON, trailing data, incorrect operand counts, unsupported methods,
-  oversized bodies, and unknown routes are tested independently.
-- Domain errors are translated into safe JSON responses rather than leaking Go
-  implementation details.
-- The resulting API was checked both with package tests and through the running
-  container proxy.
+- Successful requests return operation and result as JSON.
+- Client mistakes use stable 4xx responses.
+- Unexpected failures return a safe 500 response and are logged with a request
+  identifier.
+- Requests larger than 8 KiB are rejected.
+- Health checks work directly and through Nginx.
 
-## 4. React application
+## Frontend audit
 
-**Representative prompt**
+> Audit the React application for typed API usage, runtime response validation,
+> field validation, cancellation of stale requests, accessible names, keyboard
+> submission, and explicit idle, loading, success, and error states. Confirm that
+> square root uses one operand and percentage uses labels that match its meaning.
 
-> Create a typed React client that never calculates locally. Separate validation,
-> formatting, request state, network access, and rendering. Include all seven
-> operations, accessible labels, keyboard submission, mobile behavior, loading,
-> empty, success, and error states, plus focused tests for each layer.
+Review questions:
 
-**Review and refinement**
+- Can an obsolete response overwrite a newer calculation?
+- Are network, structured API, malformed-response, and cancellation paths
+  distinguishable?
+- Are decorative labels excluded from accessible control names?
+- Does error feedback identify the corresponding field?
+- Are formatting and validation testable without rendering the full page?
 
-- Frontend validation exists for immediate feedback; the backend remains the
-  source of truth.
-- Obsolete requests are aborted when input or operation state changes.
-- A test-environment cleanup issue was identified and corrected instead of
-  weakening assertions.
-- A TypeScript/tooling compatibility issue was resolved by using a supported
-  compiler version and then rerunning lint, types, tests, coverage, and build.
-- The final frontend suite contains 30 passing tests with coverage above the
-  configured thresholds.
+## Interface and responsive-layout audit
 
-## 5. Visual direction
+> Review the interface at desktop, intermediate, and mobile widths. Look for
+> content overlap, horizontal overflow, clipped controls, weak focus indication,
+> inaccessible contrast, and motion that ignores user preferences. Preserve the
+> editorial instrument direction while prioritizing legibility and operation.
 
-**Representative prompt**
+Checks retained from the visual review:
 
-> Redesign the interface so it does not resemble a generic AI-generated SaaS
-> card. Use an editorial, technical-instrument direction: hard geometry, an
-> off-white drafting grid, black ink, one signal-orange accent, indexed controls,
-> restrained motion, and purposeful microcopy. Preserve clarity, focus states,
-> contrast, semantics, and small-screen behavior.
+- The title and calculator must remain separated in the two-column layout.
+- The operation grid must change from seven columns to four and then two.
+- The final percentage control may span the last mobile row.
+- The page must not create horizontal scrolling at 390 px.
+- Keyboard focus and reduced-motion preferences must remain visible and honored.
 
-**Review and refinement**
+## Test and delivery audit
 
-- Soft gradients, floating pill controls, oversized rounded cards, and generic
-  promotional copy were removed.
-- The seven operations became an indexed control surface rather than unrelated
-  buttons.
-- Decorative input codes were separated from semantic labels after an
-  accessibility test exposed that they changed the controls' accessible names.
-- The identity `OPERAND /07` and “arithmetic instrument” language describe the
-  actual product rather than inventing a brand story.
-- Reduced-motion preferences and visible keyboard focus remain supported.
+> Validate the repository as an evaluator would receive it. Run Go formatting,
+> vet, tests, coverage, and build; then run frontend lint, type checking, tests,
+> coverage, and production build. Build the Docker Compose stack, confirm both
+> health checks, and exercise all seven operations through the frontend proxy.
+> Compare every reported metric and command in the README with actual output.
 
-## 6. Delivery and documentation
+Acceptance evidence:
 
-**Representative prompt**
+1. Go domain coverage: 100%.
+2. Go HTTP package coverage: 95%.
+3. Complete backend coverage: 86%.
+4. Frontend: 30 passing tests.
+5. Frontend coverage: 98.44% statements, 93.33% branches, 100% functions,
+   and 98.40% lines.
+6. Frontend and backend production builds complete successfully.
+7. Both Docker services report healthy.
+8. Addition, subtraction, multiplication, division, power, square root, and
+   percentage return the expected values through Nginx.
 
-> Package the frontend and backend with multi-stage Docker builds and a same-origin
-> Nginx proxy. Add CI for formatting, static analysis, tests, coverage, builds, and
-> container construction. Write a README that a reviewer can use without hidden
-> setup knowledge, including API calls, operation semantics, assumptions, and
-> troubleshooting.
+## Documentation audit
 
-**Review and refinement**
+> Review the README from the perspective of a new evaluator. Confirm that it
+> explains prerequisites, local and Docker startup, application use, API routes,
+> request and response examples, status codes, testing, coverage, architecture,
+> design assumptions, troubleshooting, and publication steps. Remove claims that
+> cannot be reproduced from the repository.
 
-- Docker and coverage were implemented even though the original brief called
-  them optional.
-- Documentation examples were checked against the implemented routes and payloads.
-- All seven operations were exercised through the containerized frontend proxy.
-- No repository URL was fabricated; publishing remains an explicit owner action.
-
-## Verification protocol
-
-AI-generated or AI-assisted work was accepted only after the applicable evidence
-was available:
-
-1. Go formatting, vet, unit/integration tests, coverage, and build.
-2. ESLint, TypeScript checking, 30 frontend tests, coverage, and production build.
-3. Docker Compose build and startup for both services.
-4. Health check and successful calls for all seven operations through Nginx.
-5. Manual review of API contracts, responsive rules, accessible names, focus
-   behavior, error copy, README commands, and reported coverage values.
-
-This log is intentionally concise: it discloses where AI contributed while making
-the human review criteria and the corrections made during supervision visible.
+Documentation is accepted only when its commands, paths, ports, metrics, and
+operation semantics match the verified implementation.

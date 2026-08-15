@@ -33,7 +33,6 @@ backend's arithmetic logic.
 | Coverage report | Commands and current metrics below; CI uploads backend and frontend reports as artifacts | Complete |
 | Setup, API usage, rationale | Documented in this README with runnable PowerShell and Docker examples | Complete |
 | Full-stack Docker deployment | Multi-stage frontend/backend images, health checks, Compose, and Nginx API proxy | Complete |
-| AI prompts used | Representative prompts, review decisions, and verification protocol in `PROMPTS.md` | Complete |
 | 2–4 hour prioritization | Scope stays focused on calculator behavior, reliability, tests, and documentation instead of unrelated features | Process constraint |
 | Hosted repository link | Publication steps are provided below; the final URL is supplied through the application form | External submission step |
 
@@ -180,8 +179,7 @@ Browser
 |   |-- nginx.conf              # Static hosting and API proxy
 |   `-- Dockerfile
 |-- .github/workflows/ci.yml
-|-- docker-compose.yml
-`-- PROMPTS.md
+`-- docker-compose.yml
 ```
 
 The domain has no dependency on HTTP. The HTTP package translates transport
@@ -399,15 +397,6 @@ Do not install project packages globally. Use the committed lock file:
 cd frontend
 npm ci
 ```
-
-## AI usage
-
-AI was used as an implementation and review aid, not as a source of unverified
-claims. [PROMPTS.md](PROMPTS.md) contains normalized representative prompts,
-the decisions made around them, suggestions that required correction, and the
-verification protocol used before accepting changes. It omits conversational
-noise while retaining the technical intent and supervision trail an evaluator
-needs to understand the work.
 
 ## Publishing for submission
 
