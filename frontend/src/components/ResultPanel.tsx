@@ -9,6 +9,7 @@ interface ResultPanelProps {
   isLoading: boolean;
 }
 
+/** Presents the mutually exclusive idle, loading, error, and success states. */
 export function ResultPanel({ expression, result, error, requestID, isLoading }: ResultPanelProps) {
   return (
     <section className="result-panel" aria-live="polite" aria-atomic="true">

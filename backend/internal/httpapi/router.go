@@ -9,6 +9,8 @@ import (
 	"calculator/backend/internal/calculator"
 )
 
+// DefaultMaxBodyBytes limits calculation requests to 8 KiB. A calculator payload
+// should remain small, so larger bodies are treated as malformed requests.
 const DefaultMaxBodyBytes int64 = 8 * 1024
 
 // Config contains the HTTP adapter's runtime dependencies and limits.
@@ -19,7 +21,8 @@ type Config struct {
 	Calculate     CalculateFunc
 }
 
-// NewRouter creates a complete API handler with routing and middleware.
+// NewRouter creates the complete API handler. Middleware is wrapped so request
+// identifiers are available to logging and recovery handlers for every route.
 func NewRouter(config Config) http.Handler {
 	if config.Logger == nil {
 		config.Logger = log.New(io.Discard, "", 0)

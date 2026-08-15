@@ -109,6 +109,8 @@ func withRecovery(logger *log.Logger, next http.Handler) http.Handler {
 	})
 }
 
+// newRequestID prefers cryptographically random identifiers. The monotonic
+// fallback keeps requests traceable even if the operating system RNG fails.
 func newRequestID() string {
 	bytes := make([]byte, 16)
 	if _, err := rand.Read(bytes); err == nil {

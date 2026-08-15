@@ -16,6 +16,11 @@ const initialState: CalculatorState = {
   isLoading: false,
 };
 
+/**
+ * Owns the lifecycle of calculation requests. Starting a new request or
+ * resetting the form cancels stale work so an older response cannot replace the
+ * latest calculator state.
+ */
 export function useCalculator() {
   const [state, setState] = useState<CalculatorState>(initialState);
   const activeRequest = useRef<AbortController | null>(null);
@@ -63,4 +68,3 @@ export function useCalculator() {
 
   return { ...state, runCalculation, reset };
 }
-

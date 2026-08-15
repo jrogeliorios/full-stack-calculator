@@ -3,6 +3,7 @@ import type { APIErrorPayload, CalculationResult, Operation } from "../types/cal
 const configuredBaseURL = import.meta.env.VITE_API_BASE_URL?.trim() ?? "";
 const API_BASE_URL = configuredBaseURL.replace(/\/$/, "");
 
+/** Error enriched with transport details that are useful to the UI and logs. */
 export class CalculatorAPIError extends Error {
   readonly code: string;
   readonly status: number;
@@ -17,6 +18,11 @@ export class CalculatorAPIError extends Error {
   }
 }
 
+/**
+ * Sends one calculation request and validates the response at runtime.
+ * Abort errors are preserved so callers can distinguish cancellation from a
+ * network failure.
+ */
 export async function calculate(
   operation: Operation,
   operands: number[],
@@ -79,6 +85,8 @@ async function readJSON(response: Response, requestID: string | null): Promise<u
   }
 }
 
+// API responses cross a trust boundary, so TypeScript types are backed by
+// runtime checks before data reaches application state.
 function isAPIErrorPayload(value: unknown): value is APIErrorPayload {
   if (typeof value !== "object" || value === null || !("error" in value)) {
     return false;

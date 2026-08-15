@@ -1,5 +1,6 @@
 import type { Operation } from "../types/calculator";
 
+/** Formats finite results for display without hiding very large or small values. */
 export function formatNumber(value: number): string {
   const absoluteValue = Math.abs(value);
   if (absoluteValue !== 0 && (absoluteValue >= 1e12 || absoluteValue < 1e-8)) {
@@ -12,6 +13,7 @@ export function formatNumber(value: number): string {
   }).format(value);
 }
 
+/** Builds the expression shown in the output console from the current form text. */
 export function formatExpression(
   operation: Operation,
   firstOperand: string,
@@ -37,4 +39,3 @@ export function formatExpression(
       return `${second}% of ${first}`;
   }
 }
-

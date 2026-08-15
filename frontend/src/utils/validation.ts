@@ -4,13 +4,20 @@ export type ValidationResult =
   | { valid: true; operands: number[]; errors: FieldErrors }
   | { valid: false; operands: []; errors: FieldErrors };
 
+/**
+ * Converts form text into the operand array expected by the API. This provides
+ * immediate field feedback; the backend repeats validation as the source of
+ * truth.
+ */
 export function validateOperands(
   operation: Operation,
   firstOperand: string,
   secondOperand: string,
 ): ValidationResult {
   const errors: FieldErrors = {};
-  const first = parseFiniteNumber(firstOperand, "First number", "firstOperand", errors);
+  const firstLabel = operation === "percentage" ? "Base value" : "First number";
+  const secondLabel = operation === "percentage" ? "Percentage" : "Second number";
+  const first = parseFiniteNumber(firstOperand, firstLabel, "firstOperand", errors);
 
   if (operation === "square-root") {
     if (first !== undefined && first < 0) {
@@ -22,7 +29,7 @@ export function validateOperands(
       : { valid: false, operands: [], errors };
   }
 
-  const second = parseFiniteNumber(secondOperand, "Second number", "secondOperand", errors);
+  const second = parseFiniteNumber(secondOperand, secondLabel, "secondOperand", errors);
 
   if (operation === "divide" && second === 0) {
     errors.secondOperand = "The divisor cannot be zero.";
@@ -52,4 +59,3 @@ function parseFiniteNumber(
 
   return parsed;
 }
-

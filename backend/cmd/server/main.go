@@ -59,6 +59,8 @@ func main() {
 	}
 }
 
+// environmentOrDefault keeps local startup configuration optional while still
+// allowing containers and deployment environments to override each value.
 func environmentOrDefault(name, fallback string) string {
 	if value := os.Getenv(name); value != "" {
 		return value

@@ -87,7 +87,7 @@ so the workflow remains useful to an evaluator.
   weakening assertions.
 - A TypeScript/tooling compatibility issue was resolved by using a supported
   compiler version and then rerunning lint, types, tests, coverage, and build.
-- The final frontend suite contains 29 passing tests with coverage above the
+- The final frontend suite contains 30 passing tests with coverage above the
   configured thresholds.
 
 ## 5. Visual direction
@@ -136,7 +136,7 @@ AI-generated or AI-assisted work was accepted only after the applicable evidence
 was available:
 
 1. Go formatting, vet, unit/integration tests, coverage, and build.
-2. ESLint, TypeScript checking, 29 frontend tests, coverage, and production build.
+2. ESLint, TypeScript checking, 30 frontend tests, coverage, and production build.
 3. Docker Compose build and startup for both services.
 4. Health check and successful calls for all seven operations through Nginx.
 5. Manual review of API contracts, responsive rules, accessible names, focus

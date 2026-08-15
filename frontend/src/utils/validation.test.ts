@@ -19,6 +19,15 @@ describe("validateOperands", () => {
     });
   });
 
+  it("uses percentage-specific field names in validation messages", () => {
+    const result = validateOperands("percentage", "", "");
+    expect(result.valid).toBe(false);
+    expect(result.errors).toEqual({
+      firstOperand: "Base value is required.",
+      secondOperand: "Percentage is required.",
+    });
+  });
+
   it("rejects non-finite values", () => {
     const result = validateOperands("add", "Infinity", "not-a-number");
     expect(result.valid).toBe(false);
@@ -46,4 +55,3 @@ describe("validateOperands", () => {
     expect(result.errors.firstOperand).toContain("zero or a positive number");
   });
 });
-

@@ -26,3 +26,6 @@ frontend/.vite/
 # Logs
 *.log
 npm-debug.log*
+
+# Local study notes (not part of the assignment submission)
+/GUIA_PERSONAL.md

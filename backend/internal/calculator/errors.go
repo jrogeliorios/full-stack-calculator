@@ -6,6 +6,8 @@ import "fmt"
 // to an HTTP status code or response format.
 type ErrorCode string
 
+// Error codes form the stable failure contract used by transport adapters and
+// clients.
 const (
 	ErrorCodeUnknownOperation    ErrorCode = "UNKNOWN_OPERATION"
 	ErrorCodeInvalidOperandCount ErrorCode = "INVALID_OPERAND_COUNT"
@@ -15,12 +17,14 @@ const (
 	ErrorCodeNonFiniteResult     ErrorCode = "NON_FINITE_RESULT"
 )
 
-// CalculationError is a safe, user-facing domain error.
+// CalculationError describes an expected domain failure that can be returned to
+// a client without exposing internal implementation details.
 type CalculationError struct {
 	Code    ErrorCode
 	Message string
 }
 
+// Error implements the error interface.
 func (e *CalculationError) Error() string {
 	return e.Message
 }

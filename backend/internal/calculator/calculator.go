@@ -6,6 +6,8 @@ import "math"
 // Operation is a supported calculator operation.
 type Operation string
 
+// Supported operation identifiers match the final segment used by the REST API.
+// Binary operations consume operands in expression order; square root is unary.
 const (
 	OperationAdd        Operation = "add"
 	OperationSubtract   Operation = "subtract"
@@ -26,8 +28,9 @@ var operationOperandCounts = map[Operation]int{
 	OperationPercentage: 2,
 }
 
-// Calculate validates the operands and performs one arithmetic operation.
-// Percentage calculates operands[1] percent of operands[0].
+// Calculate validates the operand count and numeric range before performing the
+// requested operation. Percentage calculates operands[1] percent of operands[0].
+// Results that cannot be represented as finite JSON numbers are rejected.
 func Calculate(operation Operation, operands []float64) (float64, error) {
 	expectedOperands, supported := operationOperandCounts[operation]
 	if !supported {

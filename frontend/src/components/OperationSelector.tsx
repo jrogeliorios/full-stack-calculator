@@ -5,6 +5,7 @@ interface OperationSelectorProps {
   onChange: (operation: Operation) => void;
 }
 
+/** Renders the seven operations as an accessible single-choice control. */
 export function OperationSelector({ value, onChange }: OperationSelectorProps) {
   return (
     <fieldset className="operation-group">

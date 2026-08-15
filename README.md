@@ -19,6 +19,24 @@ backend's arithmetic logic.
 - Multi-stage Docker images and one-command full-stack startup
 - GitHub Actions checks for format, lint, types, tests, builds, and containers
 
+## Requirement traceability
+
+| Assignment requirement | Implementation and evidence | Status |
+| --- | --- | --- |
+| Addition, subtraction, multiplication, division | Pure Go domain operations exposed through REST and selectable in React | Complete |
+| Exponentiation, square root, percentage | Implemented as required; percentage is defined as `a * b / 100` | Complete |
+| Intuitive, responsive React UI | Accessible labels, keyboard submission, explicit states, and breakpoints at 1060, 720, and 440 px | Complete |
+| Input validation and error handling | Immediate field validation plus authoritative backend validation and structured errors | Complete |
+| Go REST microservice | Versioned calculation routes, JSON contracts, health check, request IDs, limits, CORS, and recovery | Complete |
+| Clean and maintainable code | Domain/transport separation, typed client, request hook, focused components, and documented contracts | Complete |
+| Unit tests for both layers | Go table-driven and HTTP tests; Vitest service, validation, formatting, and component tests | Complete |
+| Coverage report | Commands and current metrics below; CI uploads backend and frontend reports as artifacts | Complete |
+| Setup, API usage, rationale | Documented in this README with runnable PowerShell and Docker examples | Complete |
+| Full-stack Docker deployment | Multi-stage frontend/backend images, health checks, Compose, and Nginx API proxy | Complete |
+| AI prompts used | Representative prompts, review decisions, and verification protocol in `PROMPTS.md` | Complete |
+| 2–4 hour prioritization | Scope stays focused on calculator behavior, reliability, tests, and documentation instead of unrelated features | Process constraint |
+| Hosted repository link | Publication steps are provided below; the final URL is supplied through the application form | External submission step |
+
 ## Quick start with Docker
 
 This is the simplest way to run the complete program.
@@ -305,10 +323,10 @@ Current frontend coverage:
 
 | Metric | Coverage |
 | --- | ---: |
-| Statements | 98.42% |
-| Branches | 93.06% |
+| Statements | 98.44% |
+| Branches | 93.33% |
 | Functions | 100.0% |
-| Lines | 98.37% |
+| Lines | 98.40% |
 
 Open `frontend/coverage/index.html` after running coverage to inspect the visual
 report. Configured thresholds fail the test command if coverage falls below 80%

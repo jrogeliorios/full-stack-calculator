@@ -8,6 +8,7 @@ interface NumericInputProps {
   onChange: (value: string) => void;
 }
 
+/** Controlled numeric field with an associated inline validation message. */
 export function NumericInput({ id, label, code, value, error, autoFocus, onChange }: NumericInputProps) {
   const helpID = `${id}-help`;
 

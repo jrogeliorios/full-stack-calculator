@@ -7,6 +7,7 @@ import { NumericInput } from "./NumericInput";
 import { OperationSelector } from "./OperationSelector";
 import { ResultPanel } from "./ResultPanel";
 
+/** Coordinates form input, validation, request state, and result presentation. */
 export function Calculator() {
   const [operation, setOperation] = useState<Operation>("add");
   const [firstOperand, setFirstOperand] = useState("");
